@@ -29,6 +29,7 @@ when defined(js):
 
   proc toBytes*(hash: Hash160): Array[byte] {.inline.} = cast[Array[byte]](hash)
   proc `$`*(data: Hash160): string = $data.toBytes
+  converter toCstring*(data: Hash160): cstring = cast[Array[byte]](data).toHex
 
 
 else:
