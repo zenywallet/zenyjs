@@ -265,3 +265,8 @@ elif defined(emscripten):
     outdata[] = nil
     outsize[] = 0.cint
     return false
+
+
+else:
+  import dotdot/deoxy
+  export deoxy
