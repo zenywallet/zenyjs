@@ -97,17 +97,17 @@ macro connect*(stream: Stream; url: cstring; protocols: JsObject; body: untyped)
                       proc(`evt`: JsObject) = `onClose`,
                       proc(`evt`: JsObject) = `onError`)
 
-macro connect*(stream: Stream; url, protocols: cstring; body: untyped): untyped =
-  var protocolsJs = quote do: `protocol`.toJs
+macro connect*(stream: Stream; url, protocol: cstring; body: untyped): untyped =
+  var protocols = quote do: `protocol`.toJs
   quote do:
-    connect(`stream`, `url`, `protocolsJs`, `body`)
+    connect(`stream`, `url`, `protocols`, `body`)
 
-macro connect*(stream: Stream; url, protocols: cstring): untyped =
-  var protocolsJs = quote do: `protocols`.toJs
+macro connect*(stream: Stream; url, protocol: cstring): untyped =
+  var protocols = quote do: `protocols`.toJs
   var evt = ident"evt"
   var data = ident"data"
   quote do:
-    `stream`.connect0(`url`, `protocolsJs`,
+    `stream`.connect0(`url`, `protocols`,
                       proc(`evt`: JsObject) = discard,
                       proc(`evt`: JsObject) = discard,
                       proc(`evt`: JsObject, `data`: Uint8Array) = discard,
