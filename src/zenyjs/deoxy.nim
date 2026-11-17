@@ -130,9 +130,9 @@ when defined(js):
                     onOpen, onReady, onRecv, onClose, onError: untyped) =
     connect0(deoxy, url, protocols, onOpen, onReady, onRecv, onClose, onError)
 
-  template connect*(deoxy: ref Deoxy; url, protocols: cstring;
+  template connect*(deoxy: ref Deoxy; url, protocol: cstring;
                     onOpen, onReady, onRecv, onClose, onError: untyped) =
-    connect0(deoxy, url, protocols, onOpen, onReady, onRecv, onClose, onError)
+    connect0(deoxy, url, protocol.toJs, onOpen, onReady, onRecv, onClose, onError)
 
   macro connect*(deoxy: ref Deoxy; url: cstring; protocols: JsObject; body: untyped): untyped =
     var onOpen = newStmtList()
@@ -161,8 +161,8 @@ when defined(js):
                       proc(`evt`: JsObject) = `onClose`,
                       proc(`evt`: JsObject) = `onError`)
 
-  template connect*(deoxy: ref Deoxy; url: cstring; protocols: cstring; body: untyped): untyped =
-    connect(deoxy, url, protocols.toJs, body)
+  template connect*(deoxy: ref Deoxy; url: cstring; protocol: cstring; body: untyped): untyped =
+    connect(deoxy, url, protocol.toJs, body)
 
   proc close*(deoxy: ref Deoxy) =
     if not deoxy.ws.isNil:
