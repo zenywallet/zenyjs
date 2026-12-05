@@ -118,7 +118,7 @@ when defined(js):
     wordIdsToEntropy(wordIds)
 
 else:
-  import normalize
+  import normalize # https://github.com/nitely/nim-normalize/
   import br_hash
 
   proc pbkdf2_bip39*(key: ptr UncheckedArray[byte], keySize: uint32,
