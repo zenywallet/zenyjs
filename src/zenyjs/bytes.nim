@@ -211,7 +211,7 @@ else:
   proc pad*(len: int): Array[byte] {.inline.} = newArray[byte](len)
 
   proc pad*(len: int, val: byte): Array[byte] {.inline.} =
-    result = newArrayUninitialized[byte](len)
+    result = newArrayUninit[byte](len)
     for i in 0..<len:
       result[i] = val
 
@@ -286,7 +286,7 @@ else:
     var s: Array[Array[byte]]
     for val in obj.fields:
       var b = val.toBytesBE
-      var a = newArrayUninitialized[byte](b.len)
+      var a = newArrayUninit[byte](b.len)
       for i in 0..<b.len:
         a[i] = b[i]
       s.add(a)
@@ -310,7 +310,7 @@ else:
     var s: Array[Array[byte]]
     for val in obj[].fields:
       var b = val.toBytesBE
-      var a = newArrayUninitialized[byte](b.len)
+      var a = newArrayUninit[byte](b.len)
       for i in 0..<b.len:
         a[i] = b[i]
       s.add(a)
